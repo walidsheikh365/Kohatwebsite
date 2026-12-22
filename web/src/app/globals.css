@@ -1,0 +1,129 @@
+@import "tailwindcss";
+
+@theme {
+  --color-kohat: #c8102e;
+  --color-kohat-dark: #9e0c24;
+  --color-ink: #1b1b1a;
+  --color-ash: #5c5a55;
+  --color-concrete: #e8e5df;
+  --color-concrete-light: #f4f2ee;
+  --color-sun: #f5b700;
+  --color-leaf: #84cc16;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-archivo), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-urdu: var(--font-nastaliq), serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-concrete-light);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+/* Fine concrete grain; pure CSS/SVG, no image download. */
+.concrete {
+  background-color: var(--color-concrete);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.display {
+  font-family: var(--font-display);
+  font-stretch: 110%;
+  letter-spacing: -0.02em;
+  line-height: 0.95;
+}
+
+.eyebrow {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-sun);
+  outline-offset: 2px;
+}
+
+/* Urdu: Nastaliq needs generous line height and no letter-spacing or width stretching. */
+html[lang="ur"] body {
+  font-family: var(--font-urdu), var(--font-sans);
+  line-height: 2.1;
+}
+html[lang="ur"] .display {
+  font-family: var(--font-urdu), var(--font-display);
+  font-stretch: normal;
+  letter-spacing: 0;
+  /* Nastaliq ascenders and descenders reach far beyond the em box; anything under ~2.3 collides at display sizes. */
+  line-height: 2.4;
+  font-weight: 700;
+  /* Initial letters such as ک swing past the start of the line. */
+  padding-inline-start: 0.25em;
+}
+html[lang="ur"] .eyebrow {
+  font-size: 0.85rem;
+  letter-spacing: 0;
+}
+/* Tailwind's text-* sizes set tight line heights; Nastaliq needs more room. English islands keep their own. */
+html[lang="ur"] :is(p, li, dd, dt, address, label, legend, figcaption, td, th, .page-intro):not(.display, [lang="en"], [lang="en"] *) {
+  line-height: 2.4;
+}
+html[lang="ur"] :is(h1, h2, h3, h4):not(.display, [lang="en"], [lang="en"] *) {
+  line-height: 2.2;
+}
+html[lang="ur"] [lang="en"] {
+  font-family: var(--font-sans);
+  line-height: 1.5;
+}
+
+/* Scroll reveal (see components/Reveal.tsx). Only elements that start below the fold are hidden. */
+[data-reveal] {
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+[data-reveal][data-visible="false"] {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+/* Elephant emblem motion */
+@keyframes stomp {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+.elephant-bounce { animation: stomp 0.45s ease-in-out 2; }
+
+@keyframes bag-drop {
+  from { transform: translateY(-14px) scale(0.6); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+.bag-drop { animation: bag-drop 0.35s cubic-bezier(0.3, 1.4, 0.5, 1) both; }
+
+@keyframes kenburns {
+  from { transform: scale(1.08); }
+  to { transform: scale(1); }
+}
+.kenburns { animation: kenburns 14s ease-out both; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .elephant-bounce,
+  .bag-drop,
+  .kenburns { animation: none; }
+  [data-reveal] { transition: none; }
+  [data-reveal][data-visible="false"] { opacity: 1; transform: none; }
+}
+
+/* Formal investor tables */
+.data-table { width: 100%; border-collapse: collapse; font-size: 0.925rem; background: #fff; }
+.data-table th,
+.data-table td { padding: 0.65rem 0.85rem; border-bottom: 1px solid #dedad2; text-align: left; vertical-align: top; }
+.data-table thead th { background: var(--color-ink); color: #fff; font-weight: 600; white-space: nowrap; }
+.data-table td.num,
+.data-table th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.data-table tbody tr:nth-child(even) { background: #faf9f7; }
+.data-table tbody th { font-weight: 600; }

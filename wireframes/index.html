@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wireframe – Home | Kohat Cement</title>
+  <link rel="stylesheet" href="wireframe.css">
+</head>
+<body>
+
+<div class="wf-banner">WIREFRAME v0.1 – layout only, not visual design · Home · <a href="investors.html">Investor hub →</a></div>
+
+<div class="topbar">
+  <div class="wrap">
+    <span>PSX: <b>KOHC</b> · share price widget</span>
+    <a href="#">Investors</a>
+    <a href="#">Careers</a>
+    <a href="#">Find a dealer</a>
+    <a href="#" lang="ur" dir="rtl">اردو</a>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="index.html"><span class="mark">LOGO</span> KOHAT CEMENT</a>
+    <nav class="main" aria-label="Main">
+      <ul>
+        <li><a href="#products">Products</a></li>
+        <li><a href="#story">Our Story</a></li>
+        <li><a href="#community">Sustainability</a></li>
+        <li><a href="investors.html">Investors</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <details class="menu-toggle">
+      <summary>Menu</summary>
+      <ul>
+        <li><a href="#products">Products</a></li>
+        <li><a href="#story">Our Story</a></li>
+        <li><a href="#community">Sustainability</a></li>
+        <li><a href="investors.html">Investors</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </details>
+  </div>
+</header>
+
+<main>
+
+  <!-- 1. HERO -->
+  <section class="hero" aria-label="Hero">
+    <div class="ph">FULL-WIDTH VIDEO LOOP (muted, ≤ 3 MB) – drone shot of the Kohat plant with the hills behind<br>Fallback: compressed still image</div>
+    <div class="overlay">
+      <div class="wrap">
+        <div class="copy">
+          <span class="label" style="color:var(--accent);font-weight:700;font-size:12px;letter-spacing:1px">SINCE 1984 · KOHAT, KHYBER PAKHTUNKHWA</span>
+          <h1>The Strength.</h1>
+          <p>Where strength meets endurance. Grey and white cement made in Kohat, building Khyber Pakhtunkhwa, Islamabad and beyond.</p>
+          <a class="btn primary" href="#products">Our cement</a>
+          <a class="btn" href="#">Find a dealer</a>
+        </div>
+      </div>
+    </div>
+    <div class="ph elephant">ELEPHANT MASCOT<br>(animated, waves on load)</div>
+  </section>
+  <div class="wrap">
+    <div class="note"><b>Hero:</b> one line, two buttons. The elephant appears small here and comes back as the guide in later sections. Respect reduced-motion settings: show a still image instead of the video.</div>
+  </div>
+
+  <!-- 2. KEY NUMBERS -->
+  <section aria-label="Key numbers">
+    <div class="wrap">
+      <span class="label">Strength in numbers</span>
+      <div class="grid g4">
+        <div class="card"><div class="stat">5.02<small> m tonnes</small></div><div class="muted">clinker capacity a year</div></div>
+        <div class="card"><div class="stat">4</div><div class="muted">production lines, grey + white</div></div>
+        <div class="card"><div class="stat">43.6<small>%</small></div><div class="muted">of our power from renewable sources (FY26)</div></div>
+        <div class="card"><div class="stat">40<small>+ years</small></div><div class="muted">making cement in Kohat</div></div>
+      </div>
+      <div class="note"><b>Numbers:</b> pulled from the CMS so they update each year. Each one links to its source (annual report / briefing).</div>
+    </div>
+  </section>
+
+  <!-- 3. PRODUCTS -->
+  <section id="products" aria-label="Products">
+    <div class="wrap">
+      <span class="label">Strength in every bag</span>
+      <h2>Two cements. One standard: strong.</h2>
+      <div class="grid g2">
+        <div class="card">
+          <div class="ph">GREY CEMENT BAG – product shot</div>
+          <h3>Kohat Cement</h3>
+          <p class="muted">Ordinary Portland Cement, Grade 53. Meets Pakistani (PS 232), American (ASTM C150) and European (EN 197-1) standards. Precast and composite variants.</p>
+          <a class="btn" href="#">Grey cement →</a>
+        </div>
+        <div class="card">
+          <div class="ph">WHITE CEMENT IN USE – terrazzo floor / marble work</div>
+          <h3>Kohat Super White</h3>
+          <p class="muted">White Portland cement for terrazzo, tiles, marble fixing and decorative work.</p>
+          <a class="btn" href="#">Super White →</a>
+        </div>
+      </div>
+      <div class="card" style="margin-top:20px">
+        <h3>How many bags do I need?</h3>
+        <div class="grid g4">
+          <div class="ph" style="min-height:60px">Select: slab / wall / floor</div>
+          <div class="ph" style="min-height:60px">Area (sq ft)</div>
+          <div class="ph" style="min-height:60px">Thickness</div>
+          <div class="ph" style="min-height:60px">= ~ X bags · Find a dealer</div>
+        </div>
+        <div class="note"><b>Calculator:</b> playful tool for homebuilders; the elephant gives a tip next to the result. Estimate only – show a disclaimer.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. STORY / TIMELINE -->
+  <section id="story" aria-label="Our story">
+    <div class="wrap">
+      <span class="label">Strength over decades</span>
+      <h2>From one state-built line to four modern lines.</h2>
+      <div class="timeline" role="list">
+        <div class="t" role="listitem"><div class="yr">1984</div><p class="muted">State-built 1,000 tonnes/day line starts at Kohat.</p></div>
+        <div class="t" role="listitem"><div class="yr">1992</div><p class="muted">Privatised through open bidding.</p></div>
+        <div class="t" role="listitem"><div class="yr">1994</div><p class="muted">Listed on the stock exchange.</p></div>
+        <div class="t" role="listitem"><div class="yr">2005</div><p class="muted">White cement line: Kohat Super White.</p></div>
+        <div class="t" role="listitem"><div class="yr">2008</div><p class="muted">Line III, 6,700 tonnes/day (7,064 from 2024).</p></div>
+        <div class="t" role="listitem"><div class="yr">2020</div><p class="muted">Line IV, 7,428 tonnes/day.</p></div>
+        <div class="t" role="listitem"><div class="yr">Today</div><p class="muted">5.02m tonnes of clinker a year; solar + waste-heat power.</p></div>
+      </div>
+      <div class="note"><b>Timeline:</b> scrolls sideways; the elephant walks along it as you scroll. Each year can open a photo from the archive (if Kohat has one).</div>
+    </div>
+  </section>
+
+  <!-- 5. PEOPLE -->
+  <section aria-label="Our people">
+    <div class="wrap">
+      <span class="label">Strength is people</span>
+      <h2>748 people strong.</h2>
+      <div class="grid g3">
+        <div class="card"><div class="ph">PORTRAIT – long-serving employee</div><p>"Quote, one line." <br><span class="muted">Name · role · years at Kohat</span></p></div>
+        <div class="card"><div class="ph">PORTRAIT</div><p>"Quote." <br><span class="muted">Name · role · years</span></p></div>
+        <div class="card"><div class="ph">PORTRAIT</div><p>"Quote." <br><span class="muted">Name · role · years</span></p></div>
+      </div>
+      <div class="note"><b>Placeholder:</b> depends on photos and stories from Kohat. If none arrive by launch, hide this section.</div>
+    </div>
+  </section>
+
+  <!-- 6. COMMUNITY -->
+  <section id="community" aria-label="Community">
+    <div class="wrap">
+      <span class="label">Strength for Kohat</span>
+      <h2>PKR 104 million back into our community in FY26.</h2>
+      <div class="grid g4">
+        <div class="card"><div class="ph" style="min-height:110px">SCHOOL</div><h3>Education</h3><p class="muted">Kohat Cement Educational Trust school and scholarships.</p></div>
+        <div class="card"><div class="ph" style="min-height:110px">HOSPITAL BLOCK</div><h3>Health</h3><p class="muted">Emergency block at Alkhidmat hospital, Kohat; 24/7 ambulance.</p></div>
+        <div class="card"><div class="ph" style="min-height:110px">SOLAR ON A MOSQUE</div><h3>Community</h3><p class="muted">Solar for mosques and schools, clean water plants, support for widows.</p></div>
+        <div class="card"><div class="ph" style="min-height:110px">TREE PLANTING</div><h3>Green Kohat</h3><p class="muted">54,200 trees planted in FY26.</p></div>
+      </div>
+      <p><b>Award:</b> NFEH CSR Award 2026, "CSR Round 'O Clock". <a href="#">Read the sustainability report →</a></p>
+    </div>
+  </section>
+
+  <!-- 7. ENERGY -->
+  <section aria-label="Energy">
+    <div class="wrap grid g2" style="align-items:center">
+      <div>
+        <span class="label">Energy-smart strength</span>
+        <h2>Over 40% of our power comes from the sun and our own heat.</h2>
+        <p>17.66 MW of solar, growing to 20 MW. Waste-heat recovery turns hot kiln gases into electricity.</p>
+        <a class="btn" href="#">How we power the plant →</a>
+      </div>
+      <div class="ph" style="min-height:280px">CHART – power mix FY26: renewable 43.6% · grid 52.2% · other captive 4.2%<br>(animated donut)</div>
+    </div>
+    <div class="wrap"><div class="note"><b>Wording:</b> say "energy-smart", not "green". A coal-fired power plant is being built.</div></div>
+  </section>
+
+  <!-- 8. INVESTOR TEASER -->
+  <section aria-label="Investors">
+    <div class="wrap">
+      <span class="label">Strength on the balance sheet</span>
+      <h2>Built to last, financially too.</h2>
+      <div class="grid g3">
+        <div class="card"><div class="stat">A+</div><div class="muted">PACRA long-term rating, stable outlook</div></div>
+        <div class="card"><div class="stat">3×</div><div class="muted">profit after tax, FY21 → FY26</div></div>
+        <div class="card"><div class="stat">PKR 10.7<small> bn</small></div><div class="muted">profit after tax, FY26</div></div>
+      </div>
+      <p style="margin-top:20px"><a class="btn primary" href="investors.html">Investor relations →</a> <a class="btn" href="#">Latest annual report (PDF)</a></p>
+      <div class="note"><b>Tone shift:</b> this is the last playful-styled section. Clicking through goes to the formal investor hub.</div>
+    </div>
+  </section>
+
+  <!-- 9. MAP / DEALERS -->
+  <section id="contact" aria-label="Where to buy">
+    <div class="wrap">
+      <span class="label">Made in Kohat, building the region</span>
+      <h2>Find Kohat Cement near you.</h2>
+      <div class="grid g2">
+        <div class="ph map">MAP – plant at Kohat · markets: KP, Islamabad/Rawalpindi, rest of Pakistan, Afghanistan · dealer pins</div>
+        <div class="card">
+          <div class="ph" style="min-height:50px">Search: city or area</div>
+          <p class="muted">Dealer results list: name · city · phone · WhatsApp · directions</p>
+          <hr>
+          <p><b>Sales enquiry</b><br><span class="muted">Short form: name, phone, city, product, quantity</span></p>
+          <a class="btn primary" href="#">Send enquiry</a>
+        </div>
+      </div>
+      <div class="note"><b>Landmarks:</b> a "Projects" strip goes here only once Kohat confirms real projects. Until then the map tells the regional story.</div>
+    </div>
+  </section>
+
+  <!-- 10. NEWS -->
+  <section aria-label="News">
+    <div class="wrap">
+      <span class="label">Latest</span>
+      <div class="grid g3">
+        <div class="card"><span class="muted">19 Nov 2026 · Investors</span><h3>Corporate Briefing FY2026 &amp; Q1 FY27</h3></div>
+        <div class="card"><span class="muted">22 Oct 2026 · Investors</span><h3>Results of the Annual General Meeting 2026</h3></div>
+        <div class="card"><span class="muted">2026 · Community</span><h3>NFEH CSR Award 2026</h3></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="grid g4">
+      <div><h4>Kohat Cement Company Limited</h4><p>Registered office &amp; factory: Rawalpindi Road, Kohat<br>Head office: 37-P Gulberg II, Lahore</p></div>
+      <div><h4>Company</h4><ul><li>Our story</li><li>Products</li><li>Sustainability</li><li>Careers</li><li>News</li></ul></div>
+      <div><h4>Investors</h4><ul><li>Financial reports</li><li>Announcements</li><li>Shareholder information</li><li>Governance</li><li>Investor complaints</li></ul></div>
+      <div><h4>Links</h4><div class="ph">SECP SDMS · Jamapunji · PSX logos</div></div>
+    </div>
+    <div class="secp">
+      If your complaint has not been properly resolved by us, you may lodge it with the Securities and Exchange Commission of Pakistan (SECP) via SDMS.
+      <br>© 2026 Kohat Cement Company Limited · PSX: KOHC · Privacy · Disclaimer · Sitemap · Last updated: [auto date]
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
