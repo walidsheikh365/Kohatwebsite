@@ -119,7 +119,8 @@ const pagesConfig: NextConfig = {
   output: "export",
   basePath: pagesBasePath,
   trailingSlash: true,
-  images: { unoptimized: true },
+  images: { loader: "custom", loaderFile: "./src/lib/pagesImageLoader.ts" },
+  env: { NEXT_PUBLIC_BASE_PATH: pagesBasePath },
   poweredByHeader: false,
   turbopack: serverConfig.turbopack,
 };
