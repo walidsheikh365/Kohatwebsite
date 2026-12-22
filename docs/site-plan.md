@@ -45,8 +45,6 @@ The elephant (strength) is the brand guide. Each audience gets its own kind of s
 │   ├── /investors/announcements        PSX disclosures, notices, proxy forms, ballots
 │   ├── /investors/meetings             AGM/EGM, board and audit committee meetings
 │   ├── /investors/corporate-briefings  CBS decks + video
-│   ├── /investors/shareholder-info     Pattern of shareholding, free float, registrar,
-│   │                                   PSX listing, credit rating, unclaimed dividends
 │   ├── /investors/governance           Code of conduct, policies, committee ToRs,
 │   │                                   compliance certificate, whistle-blowing
 │   ├── /investors/calendar             Corporate calendar
@@ -69,15 +67,15 @@ Global footer (every page): SECP complaint text + SDMS link, Jamapunji link, PSX
 | Company status, CUIN, NTN | /about/corporate-information | OK |
 | Registered, head and branch office addresses, phones, email | /contact | OK |
 | Associated companies + links | /about/corporate-information | OK |
-| PSX symbol + exchange link | /investors/shareholder-info, footer | Links to KSE (outdated) |
+| PSX symbol + exchange link | /investors, footer | Links to KSE (outdated) |
 | Annual reports: current + previous 2 years | /investors/financial-reports | OK |
 | Interim accounts: latest + last 3 quarters | /investors/financial-reports | OK |
 | Financial highlights: 5 years | /investors/financial-highlights | **Empty** |
 | EPS, P/E, break-up value | /investors/financial-highlights | **Missing** |
-| Share registrar name and address | /investors/shareholder-info | OK |
-| Free float | /investors/shareholder-info | OK |
-| Credit rating | /investors/shareholder-info | **Missing** |
-| Pattern of shareholding | /investors/shareholder-info | No document found |
+| Share registrar name and address | /investors (corporate information) | OK |
+| Free float | **Not on the new site** (shareholder page removed) | OK |
+| Credit rating | /investors | **Missing** |
+| Pattern of shareholding | **Not on the new site** (shareholder page removed) | No document found |
 | Compliance certificate (Code of Corporate Governance) | /investors/governance | **Missing** |
 | Notices, proxy forms, ballot papers | /investors/announcements, /investors/meetings | OK, but the Announcements page is empty |
 | Board & audit committee meetings | /investors/meetings | **Empty** |
@@ -123,7 +121,7 @@ Global footer (every page): SECP complaint text + SDMS link, Jamapunji link, PSX
 | /announcements.aspx?ID=* | /investors/announcements/[slug] (map by ID) |
 | /notice_meetings.aspx, /updates.aspx | /investors/meetings |
 | /CBS.aspx | /investors/corporate-briefings |
-| /shareholder.aspx, /free_float.aspx, /stock_exchanges.aspx, /share_register.aspx | /investors/shareholder-info |
+| /shareholder.aspx, /free_float.aspx, /stock_exchanges.aspx, /share_register.aspx | /investors |
 | /corporate_calender.aspx | /investors/calendar |
 | /inves_register.aspx | /investors/contact |
 | /media.aspx | /news |

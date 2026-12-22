@@ -47,7 +47,7 @@ const copy: Localized<{
     enquiry: "Sales enquiry",
     enquiryText:
       "Buying for a home, a project or a shop? Tell us what you need and where, and our sales team will connect you with the right dealer or arrange supply.",
-    investor: ["Investor or shareholder question? See", "investor contacts"],
+    investor: ["Investor or shareholder question? See", "investor relations"],
     dealers: "Find a dealer",
     dealersText:
       "Kohat Cement is sold through a network of dealers across Khyber Pakhtunkhwa, Islamabad and Rawalpindi, the rest of Pakistan, and Afghanistan. Call your nearest sales office and we'll point you to a dealer near you.",
@@ -63,7 +63,7 @@ const copy: Localized<{
     enquiry: "سیلز استفسار",
     enquiryText:
       "گھر، کسی منصوبے یا دکان کے لیے خرید رہے ہیں؟ ہمیں بتائیں کہ آپ کو کیا اور کہاں چاہیے، ہماری سیلز ٹیم آپ کو مناسب ڈیلر سے ملائے گی یا سپلائی کا انتظام کرے گی۔",
-    investor: ["سرمایہ کار یا حصص یافتگان کا سوال؟ دیکھیں", "سرمایہ کاروں کے لیے رابطے"],
+    investor: ["سرمایہ کار یا حصص یافتگان کا سوال؟ دیکھیں", "سرمایہ کاروں سے تعلقات"],
     dealers: "ڈیلر تلاش کریں",
     dealersText:
       "کوہاٹ سیمنٹ خیبر پختونخوا، اسلام آباد اور راولپنڈی، باقی پاکستان اور افغانستان میں ڈیلرز کے نیٹ ورک کے ذریعے فروخت ہوتا ہے۔ اپنے قریبی سیلز آفس کو کال کریں، ہم آپ کو قریبی ڈیلر بتا دیں گے۔",
@@ -120,7 +120,7 @@ export default async function ContactPage() {
             <p className="mt-4 text-lg text-ash">{t.enquiryText}</p>
             <p className="mt-6 text-ash">
               {t.investor[0]}{" "}
-              <Link className="font-semibold text-kohat underline" href={localePath(locale, "/investors/shareholder-information#complaints")}>
+              <Link className="font-semibold text-kohat underline" href={localePath(locale, "/investors")}>
                 {t.investor[1]}
               </Link>
               {ur ? "۔" : "."}

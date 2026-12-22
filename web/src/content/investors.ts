@@ -48,15 +48,6 @@ export const shareInfo = {
   rating: { agency: "PACRA", longTerm: "A+", shortTerm: "A1", outlook: "Stable", note: "Maintained, as reported in the Annual Report 2026" },
 };
 
-export const shareholdingCategories = [
-  { label: "Associated companies (ANS Capital, Kohat Cement Educational Trust)", shares: 553171825, pct: 60.17 },
-  { label: "Directors, CEO, spouses and minor children", shares: 168625283, pct: 18.34 },
-  { label: "General public (local and foreign)", shares: 91932793, pct: 10.0 },
-  { label: "Mutual funds", shares: 82855842, pct: 9.01 },
-  { label: "Others (joint stock companies, provident funds, etc.)", shares: 19536408, pct: 2.13 },
-  { label: "Banks, DFIs, NBFIs, insurance, NIT & ICP, modarabas", shares: 3184334, pct: 0.35 },
-];
-
 export const financialCalendar = [
   { event: "Annual General Meeting", date: "22 October 2026", status: "held" as const },
   { event: "First quarter results (to 30 September 2026)", date: "Last week of October 2026", status: "held" as const },

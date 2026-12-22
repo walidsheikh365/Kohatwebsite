@@ -16,6 +16,5 @@ export const investorNav: NavItem[] = [
   { href: "/investors", label: { en: "Overview", ur: "جائزہ" } },
   { href: "/investors/financial-reports", label: { en: "Financial reports", ur: "مالیاتی رپورٹس" } },
   { href: "/investors/announcements", label: { en: "Announcements & meetings", ur: "اعلانات اور اجلاس" } },
-  { href: "/investors/shareholder-information", label: { en: "Shareholder information", ur: "حصص یافتگان کی معلومات" } },
   { href: "/investors/governance", label: { en: "Governance", ur: "کارپوریٹ گورننس" } },
 ];

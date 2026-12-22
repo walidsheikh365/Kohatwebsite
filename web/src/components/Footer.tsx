@@ -11,7 +11,6 @@ const copy: Localized<{
   company: string;
   links: [string, string][];
   investors: string;
-  complaints: string;
   useful: string;
   psx: string;
   sdms: string;
@@ -35,7 +34,6 @@ const copy: Localized<{
       ["/contact", "Contact"],
     ],
     investors: "Investors",
-    complaints: "Investor complaints",
     useful: "Useful links",
     psx: "Pakistan Stock Exchange",
     sdms: "SECP Service Desk (SDMS)",
@@ -63,7 +61,6 @@ const copy: Localized<{
       ["/contact", "رابطہ"],
     ],
     investors: "سرمایہ کار",
-    complaints: "سرمایہ کاروں کی شکایات",
     useful: "مفید روابط",
     psx: "پاکستان اسٹاک ایکسچینج",
     sdms: "ایس ای سی پی سروس ڈیسک (SDMS)",
@@ -122,7 +119,6 @@ export async function Footer() {
               {investorNav.map((item) => (
                 <li key={item.href}><Link className="hover:text-white" href={href(item.href)}>{item.label[locale]}</Link></li>
               ))}
-              <li><Link className="hover:text-white" href={href("/investors/shareholder-information#complaints")}>{t.complaints}</Link></li>
             </ul>
           </div>
 

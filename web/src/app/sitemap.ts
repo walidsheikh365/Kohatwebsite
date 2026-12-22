@@ -9,7 +9,6 @@ const routes = [
   "/investors",
   "/investors/financial-reports",
   "/investors/announcements",
-  "/investors/shareholder-information",
   "/investors/governance",
   "/careers",
   "/contact",

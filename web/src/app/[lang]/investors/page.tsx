@@ -73,7 +73,6 @@ const copy: Localized<{
     sections: [
       { href: "/investors/financial-reports", title: "Financial reports", text: "Annual and quarterly reports from 2008 to today." },
       { href: "/investors/announcements", title: "Announcements & meetings", text: "General meetings, elections, notices, proxy forms and corporate briefings." },
-      { href: "/investors/shareholder-information", title: "Shareholder information", text: "Pattern of shareholding, free float, credit rating, share registrar, complaints." },
       { href: "/investors/governance", title: "Governance", text: "Board, committees, policies and the statement of compliance." },
     ],
   },
@@ -102,7 +101,6 @@ const copy: Localized<{
     sections: [
       { href: "/investors/financial-reports", title: "مالیاتی رپورٹس", text: "2008 سے آج تک کی سالانہ اور سہ ماہی رپورٹس۔" },
       { href: "/investors/announcements", title: "اعلانات اور اجلاس", text: "عام اجلاس، انتخابات، نوٹسز، پراکسی فارم اور کارپوریٹ بریفنگز۔" },
-      { href: "/investors/shareholder-information", title: "حصص یافتگان کی معلومات", text: "حصص داری کا ڈھانچہ، فری فلوٹ، کریڈٹ ریٹنگ، شیئر رجسٹرار اور شکایات۔" },
       { href: "/investors/governance", title: "کارپوریٹ گورننس", text: "بورڈ، کمیٹیاں، پالیسیاں اور تعمیل کا بیان۔" },
     ],
   },
@@ -214,7 +212,7 @@ export default async function InvestorsPage() {
 
         <section aria-labelledby="sections-heading" className="pb-6">
           <h2 id="sections-heading" className="text-2xl font-bold">{t.info}</h2>
-          <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {t.sections.map((s) => (
               <li key={s.href}>
                 <Link href={localePath(locale, s.href)} className="block h-full rounded-xl border border-black/10 bg-white p-5 hover:border-ink">
