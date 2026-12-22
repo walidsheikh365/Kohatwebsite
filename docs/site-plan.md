@@ -73,9 +73,9 @@ Global footer (every page): SECP complaint text + SDMS link, Jamapunji link, PSX
 | Financial highlights: 5 years | /investors/financial-highlights | **Empty** |
 | EPS, P/E, break-up value | /investors/financial-highlights | **Missing** |
 | Share registrar name and address | /investors (corporate information) | OK |
-| Free float | **Not on the new site** (shareholder page removed) | OK |
+| Free float | /investors (shareholding) | OK |
 | Credit rating | /investors | **Missing** |
-| Pattern of shareholding | **Not on the new site** (shareholder page removed) | No document found |
+| Pattern of shareholding | /investors (shareholding) | No document found |
 | Compliance certificate (Code of Corporate Governance) | /investors/governance | **Missing** |
 | Notices, proxy forms, ballot papers | /investors/announcements, /investors/meetings | OK, but the Announcements page is empty |
 | Board & audit committee meetings | /investors/meetings | **Empty** |

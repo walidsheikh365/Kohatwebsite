@@ -4,6 +4,7 @@ import { CorporateInformation } from "@/components/CorporateInformation";
 import { EnglishOnly, EnglishOnlyNote } from "@/components/EnglishOnly";
 import { HighlightsTable } from "@/components/HighlightsTable";
 import { PageHeader } from "@/components/PageHeader";
+import { Shareholding } from "@/components/Shareholding";
 import { company } from "@/content/company";
 import { financialCalendar, latestQuarter, shareInfo } from "@/content/investors";
 import { financialReports } from "@/content/reports";
@@ -225,6 +226,8 @@ export default async function InvestorsPage() {
             ))}
           </ul>
         </section>
+
+        <Shareholding locale={locale} />
 
         <CorporateInformation locale={locale} />
       </div>
