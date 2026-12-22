@@ -262,7 +262,7 @@ export default async function HomePage() {
           </Reveal>
         </div>
         <Reveal className="mt-12">
-          <ol className="flex snap-x gap-5 overflow-x-auto px-5 pb-6 lg:px-[max(1.25rem,calc((100vw-80rem)/2+1.25rem))]">
+          <ol className="flex snap-x gap-5 overflow-x-auto px-5 pb-6 scroll-px-5 lg:px-[max(1.25rem,calc((100%-80rem)/2+1.25rem))] lg:scroll-px-[max(1.25rem,calc((100%-80rem)/2+1.25rem))]">
             {timeline.slice(1).map((entry, i) => {
               const e = ur ? entry.ur : entry;
               return (
