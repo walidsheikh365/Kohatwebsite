@@ -1,4 +1,4 @@
-import { csrCumulative, csrCumulativeAll, csrHistory } from "@/content/sustainability";
+import { csrCumulative, csrHistory } from "@/content/sustainability";
 import type { Locale, Localized } from "@/i18n/config";
 
 const copy: Localized<{
@@ -6,25 +6,20 @@ const copy: Localized<{
   lead: (total: string) => string;
   csr: string;
   donations: string;
-  note: (all: string) => string;
   aria: string;
 }> = {
   en: {
     title: "Year by year",
     lead: (total) => `PKR ${total} million on CSR from FY2020 to FY2026 (PKR million per year):`,
-    csr: "Reported CSR spending",
+    csr: "CSR spending",
     donations: "Donations only (earlier reports)",
-    note: (all) =>
-      `Before FY2020 the annual reports show only the "Donations" line, which leaves out most community spending, so those years are not in the headline total. Including them, the total since FY2009 is at least PKR ${all} million. Financial years end 30 June. Source: annual reports FY2010 to FY2026.`,
     aria: "Bar chart of CSR spending by financial year, FY2009 to FY2026",
   },
   ur: {
     title: "سال بہ سال",
     lead: (total) => `مالی سال 2020 سے 2026 تک سماجی بہبود (CSR) پر ${total} ملین روپے (ملین روپے فی سال):`,
-    csr: "رپورٹ شدہ سی ایس آر اخراجات",
+    csr: "سی ایس آر اخراجات",
     donations: "صرف عطیات (پرانی رپورٹس)",
-    note: (all) =>
-      `مالی سال 2020 سے پہلے کی سالانہ رپورٹس میں صرف "عطیات" کی رقم درج ہے، جس میں کمیونٹی کے زیادہ تر اخراجات شامل نہیں، اس لیے یہ سال مجموعی رقم میں شامل نہیں کیے گئے۔ انہیں ملا کر مالی سال 2009 سے کل رقم کم از کم ${all} ملین روپے ہے۔ مالی سال 30 جون کو ختم ہوتا ہے۔ ماخذ: سالانہ رپورٹس مالی سال 2010 تا 2026۔`,
     aria: "مالی سال 2009 سے 2026 تک سی ایس آر اخراجات کا چارٹ",
   },
 };
@@ -63,7 +58,6 @@ export function CsrHistory({ locale }: { locale: Locale }) {
         <li className="flex items-center gap-2"><span className="h-3 w-3 rounded-sm bg-kohat" />{t.csr}</li>
         <li className="flex items-center gap-2"><span className="h-3 w-3 rounded-sm bg-kohat/30" />{t.donations}</li>
       </ul>
-      <p className="mt-4 text-xs text-ash">{t.note(fmt(csrCumulativeAll))}</p>
     </div>
   );
 }
