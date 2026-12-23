@@ -82,3 +82,36 @@ export const peopleFacts = [
   { stat: "11.1%", label: "employee turnover in FY2026, down from 12.9%", ur: { stat: "11.1%", label: "مالی سال 2026 میں ملازمین کی تبدیلی کی شرح، جو 12.9% سے کم ہوئی" } },
   { stat: "2,295", label: "training participants across 63 sessions, including 19 on health and safety", ur: { stat: "2,295", label: "تربیتی شرکاء، 63 سیشنز میں، جن میں 19 صحت اور حفاظت پر تھے" } },
 ];
+
+/**
+ * CSR spending by financial year (PKR million), from the annual reports. From FY2020 the company reports a CSR
+ * total ("To Society under CSR Programme" / CSR contribution); before that only the "Donations" line exists, which
+ * leaves out most CSR spending, so those years are flagged and kept out of the headline cumulative total.
+ * FY2020 uses the restated figure (AR2021). FY2022 comes from AR2023's comparative.
+ */
+export const csrHistory: { fy: number; value: number; donationsOnly?: true }[] = [
+  { fy: 2009, value: 1.72, donationsOnly: true },
+  { fy: 2010, value: 0.68, donationsOnly: true },
+  { fy: 2011, value: 3.34, donationsOnly: true },
+  { fy: 2012, value: 0.99, donationsOnly: true },
+  { fy: 2013, value: 0.4, donationsOnly: true },
+  { fy: 2014, value: 1.66, donationsOnly: true },
+  { fy: 2015, value: 9.92, donationsOnly: true },
+  { fy: 2016, value: 17.74, donationsOnly: true },
+  { fy: 2017, value: 9.63, donationsOnly: true },
+  { fy: 2018, value: 23.35, donationsOnly: true },
+  { fy: 2019, value: 6.0, donationsOnly: true },
+  { fy: 2020, value: 32.99 },
+  { fy: 2021, value: 47.5 },
+  { fy: 2022, value: 34.28 },
+  { fy: 2023, value: 39.67 },
+  { fy: 2024, value: 55.15 },
+  { fy: 2025, value: 96.01 },
+  { fy: 2026, value: 104.42 },
+];
+
+const sum = (rows: typeof csrHistory) => rows.reduce((t, r) => t + r.value, 0);
+/** FY2020–FY2026, the years with a reported CSR total. */
+export const csrCumulative = sum(csrHistory.filter((r) => !r.donationsOnly));
+/** FY2009–FY2026 including the earlier donations-only years. */
+export const csrCumulativeAll = sum(csrHistory);

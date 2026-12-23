@@ -125,6 +125,7 @@ export const timeline = [
   { year: "2005", title: "White cement", text: "Line II starts making white cement, sold as Kohat Super White.", ur: { year: "2005", title: "سفید سیمنٹ", text: "لائن II پر سفید سیمنٹ کی تیاری شروع ہوئی، جو کوہاٹ سپر وائٹ کے نام سے فروخت ہوتا ہے۔" } },
   { year: "2008", title: "Going big", text: "Line III adds 6,700 tonnes a day, raised to 7,064 in 2024.", ur: { year: "2008", title: "بڑا قدم", text: "لائن III نے یومیہ 6,700 ٹن کا اضافہ کیا، جسے 2024 میں بڑھا کر 7,064 ٹن کیا گیا۔" } },
   { year: "2020", title: "Line IV", text: "A fourth line adds 7,428 tonnes a day.", ur: { year: "2020", title: "لائن IV", text: "چوتھی لائن نے یومیہ 7,428 ٹن کا اضافہ کیا۔" } },
+  { year: "2023", title: "Solar power", text: "A 10 MW solar plant is commissioned in August, expanded to 17.66 MW by 2026 on the way to 20 MW.", ur: { year: "2023", title: "شمسی توانائی", text: "اگست میں 10 میگاواٹ کا سولر پلانٹ چالو ہوا، جسے 2026 تک بڑھا کر 17.66 میگاواٹ کیا گیا اور ہدف 20 میگاواٹ ہے۔" } },
   { year: "Today", title: "5 million tonnes", text: "Total clinker capacity of 5.02 million tonnes a year, powered partly by our own solar and waste heat.", ur: { year: "آج", title: "50 لاکھ ٹن", text: "سالانہ 5.02 ملین ٹن کلنکر کی کل صلاحیت، جس کی بجلی کا ایک حصہ ہمارے اپنے شمسی اور ویسٹ ہیٹ پلانٹس سے آتا ہے۔" } },
 ];
 

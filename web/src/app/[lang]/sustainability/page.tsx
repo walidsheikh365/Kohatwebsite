@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { CsrHistory } from "@/components/CsrHistory";
 import { PageHeader } from "@/components/PageHeader";
 import { PowerDonut } from "@/components/PowerDonut";
 import { Reveal } from "@/components/Reveal";
@@ -169,6 +170,9 @@ export default async function SustainabilityPage() {
               );
             })}
           </div>
+        </div>
+        <div className="mt-12">
+          <CsrHistory locale={locale} />
         </div>
       </section>
 

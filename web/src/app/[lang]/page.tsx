@@ -75,9 +75,9 @@ const copy: Localized<{
     storyTitle: "From one line to four. From 1984 to now.",
     storyLink: "Our full story",
     communityEyebrow: "Strength for Kohat",
-    communityTitle: "PKR 104 million back into our community.",
+    communityTitle: "PKR 410 million back into our community since 2020.",
     communityText:
-      "In FY2026, through schools, a hospital emergency block, clean water, solar power for village mosques and schools, and support for families who need it.",
+      "PKR 104 million of it in FY2026 alone, through schools, a hospital emergency block, clean water, solar power for village mosques and schools, and support for families who need it.",
     award: "AWARD",
     awardText: "NFEH 18th Annual CSR Award 2026, category “CSR Round ’O Clock”",
     communityLink: "How we give back",
@@ -119,9 +119,9 @@ const copy: Localized<{
     storyTitle: "ایک لائن سے چار تک۔ 1984 سے آج تک۔",
     storyLink: "ہماری مکمل کہانی",
     communityEyebrow: "کوہاٹ کے لیے طاقت",
-    communityTitle: "10 کروڑ 40 لاکھ روپے اپنی کمیونٹی کے لیے۔",
+    communityTitle: "2020 سے اب تک 41 کروڑ روپے اپنی کمیونٹی کے لیے۔",
     communityText:
-      "مالی سال 2026 میں اسکولوں، ہسپتال کے ایمرجنسی بلاک، صاف پانی، دیہات کی مساجد اور اسکولوں کے لیے شمسی توانائی، اور ضرورت مند خاندانوں کی مدد کے ذریعے۔",
+      "صرف مالی سال 2026 میں 10 کروڑ 40 لاکھ روپے، اسکولوں، ہسپتال کے ایمرجنسی بلاک، صاف پانی، دیہات کی مساجد اور اسکولوں کے لیے شمسی توانائی، اور ضرورت مند خاندانوں کی مدد کے ذریعے۔",
     award: "ایوارڈ",
     awardText: "این ایف ای ایچ کا 18واں سالانہ سی ایس آر ایوارڈ 2026، زمرہ “CSR Round ’O Clock”",
     communityLink: "ہم کیسے لوٹاتے ہیں",
