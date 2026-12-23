@@ -1,38 +1,43 @@
-/** Figures from the Corporate Briefing FY2026 and Annual Report 2026. */
+/**
+ * Cumulative FY2020–FY2026 figures, summed from the items listed in each annual report's CSR section
+ * (Community excludes employee long-service awards and Hajj sponsorship, as the company does for FY2026).
+ * Trees: years with a reported count since FY2020 (FY2020, FY2021, FY2025, FY2026; FY2022–24 give no number).
+ */
 
 export const communityHighlights = [
   {
-    stat: "PKR 32.6m",
+    stat: "PKR 118m",
     title: "Education",
-    text: "Kohat Cement Educational Trust school near the plant, scholarships and student support.",
-    ur: { stat: "3 کروڑ 26 لاکھ روپے", title: "تعلیم", text: "پلانٹ کے قریب کوہاٹ سیمنٹ ایجوکیشنل ٹرسٹ اسکول، وظائف اور طلبہ کی معاونت۔" },
+    text: "Since 2020: the Kohat Cement Educational Trust school near the plant, scholarships and student support.",
+    ur: { stat: "11 کروڑ 82 لاکھ روپے", title: "تعلیم", text: "2020 سے: پلانٹ کے قریب کوہاٹ سیمنٹ ایجوکیشنل ٹرسٹ اسکول، وظائف اور طلبہ کی معاونت۔" },
   },
   {
-    stat: "PKR 28.5m",
+    stat: "PKR 66m",
     title: "Health",
-    text: "An emergency block at Alkhidmat Naseem Khan Memorial Hospital, Kohat, plus a 24/7 dispensary and ambulance.",
-    ur: { stat: "2 کروڑ 85 لاکھ روپے", title: "صحت", text: "الخدمت نسیم خان میموریل ہسپتال، کوہاٹ میں ایمرجنسی بلاک، اور چوبیس گھنٹے ڈسپنسری اور ایمبولینس۔" },
+    text: "Since 2020, including an emergency block at Alkhidmat Naseem Khan Memorial Hospital, Kohat, plus a 24/7 dispensary and ambulance.",
+    ur: { stat: "6 کروڑ 65 لاکھ روپے", title: "صحت", text: "2020 سے، بشمول الخدمت نسیم خان میموریل ہسپتال، کوہاٹ میں ایمرجنسی بلاک، اور چوبیس گھنٹے ڈسپنسری اور ایمبولینس۔" },
   },
   {
-    stat: "PKR 28.8m",
+    stat: "PKR 178m",
     title: "Community",
-    text: "Clean-water RO plants, solar power for village mosques and schools, interest-free loans, support for widows.",
-    ur: { stat: "2 کروڑ 88 لاکھ روپے", title: "کمیونٹی", text: "صاف پانی کے آر او پلانٹس، دیہات کی مساجد اور اسکولوں کے لیے شمسی توانائی، بلا سود قرضے اور بیواؤں کی مدد۔" },
+    text: "Since 2020: clean-water RO plants, solar power for village mosques and schools, interest-free loans, support for widows.",
+    ur: { stat: "17 کروڑ 81 لاکھ روپے", title: "کمیونٹی", text: "2020 سے: صاف پانی کے آر او پلانٹس، دیہات کی مساجد اور اسکولوں کے لیے شمسی توانائی، بلا سود قرضے اور بیواؤں کی مدد۔" },
   },
   {
-    stat: "54,200",
+    stat: "189,700+",
     title: "Trees planted",
-    text: "Our ‘Green Pakistan & Green Kohat’ drive, planted together with local communities.",
-    ur: { stat: "54,200", title: "لگائے گئے درخت", text: "ہماری ’سرسبز پاکستان، سرسبز کوہاٹ‘ مہم، جو مقامی آبادی کے ساتھ مل کر چلائی گئی۔" },
+    text: "Since 2020, including our ‘Green Pakistan & Green Kohat’ drive, planted together with local communities.",
+    ur: { stat: "1,89,700+", title: "لگائے گئے درخت", text: "2020 سے، بشمول ہماری ’سرسبز پاکستان، سرسبز کوہاٹ‘ مہم، جو مقامی آبادی کے ساتھ مل کر چلائی گئی۔" },
   },
 ];
 
+/** FY2020–FY2026 cumulative, by the company's CSR headings (itemised sums from the annual reports). */
 export const csrBreakdown = [
-  { label: "Education and scholarships", ur: "تعلیم اور وظائف", value: 32.57 },
-  { label: "Community and social support", ur: "کمیونٹی اور سماجی معاونت", value: 28.84 },
-  { label: "Health", ur: "صحت", value: 28.53 },
-  { label: "Environment", ur: "ماحولیات", value: 8.04 },
-  { label: "Sports and youth", ur: "کھیل اور نوجوان", value: 6.44 },
+  { label: "Community and social support", ur: "کمیونٹی اور سماجی معاونت", value: 178.05 },
+  { label: "Education and scholarships", ur: "تعلیم اور وظائف", value: 118.18 },
+  { label: "Health", ur: "صحت", value: 66.47 },
+  { label: "Sports and youth", ur: "کھیل اور نوجوان", value: 20.93 },
+  { label: "Environment", ur: "ماحولیات", value: 16.07 },
 ];
 
 export const communityStories = [
