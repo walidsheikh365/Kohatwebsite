@@ -4,7 +4,7 @@ import { CsrHistory } from "@/components/CsrHistory";
 import { PageHeader } from "@/components/PageHeader";
 import { PowerDonut } from "@/components/PowerDonut";
 import { Reveal } from "@/components/Reveal";
-import { communityStories, csrBreakdown, energyFacts, peopleFacts } from "@/content/sustainability";
+import { communityHighlights, communityStories, csrBreakdown, energyFacts, peopleFacts } from "@/content/sustainability";
 import type { Localized } from "@/i18n/config";
 import { getLocale, pageMetadata } from "@/i18n/server";
 
@@ -154,7 +154,20 @@ export default async function SustainabilityPage() {
                 </li>
               ))}
             </ul>
-            <p className="mt-8 rounded-2xl bg-ink p-5 text-white">
+            {(() => {
+              const trees = communityHighlights.find((h) => h.title === "Trees planted")!;
+              const tr = ur ? trees.ur : trees;
+              return (
+                <div className="mt-8 flex items-center gap-5 rounded-2xl bg-leaf/15 p-5">
+                  <p dir="auto" className="display shrink-0 text-4xl font-black text-green-800">{tr.stat}</p>
+                  <div>
+                    <p className="font-bold">{tr.title}</p>
+                    <p className="text-sm text-ash">{tr.text}</p>
+                  </div>
+                </div>
+              );
+            })()}
+            <p className="mt-4 rounded-2xl bg-ink p-5 text-white">
               <span className="me-2 rounded-full bg-sun px-3 py-1 text-xs font-black text-ink">{t.award}</span>
               {t.awardText}
             </p>
