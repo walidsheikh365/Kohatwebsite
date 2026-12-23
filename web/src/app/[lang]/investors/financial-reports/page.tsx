@@ -11,11 +11,11 @@ export function generateMetadata(): Promise<Metadata> {
   return pageMetadata("/investors/financial-reports", {
     en: {
       title: "Financial Reports – Annual & Quarterly",
-      description: "Kohat Cement annual reports and quarterly financial statements from FY2008-09 to date.",
+      description: "Kohat Cement annual reports and quarterly financial statements for the last five financial years.",
     },
     ur: {
       title: "مالیاتی رپورٹس – سالانہ اور سہ ماہی",
-      description: "کوہاٹ سیمنٹ کی مالی سال 2008-09 سے اب تک کی سالانہ رپورٹس اور سہ ماہی مالیاتی گوشوارے۔",
+      description: "کوہاٹ سیمنٹ کی گزشتہ پانچ مالی سالوں کی سالانہ رپورٹس اور سہ ماہی مالیاتی گوشوارے۔",
     },
   });
 }

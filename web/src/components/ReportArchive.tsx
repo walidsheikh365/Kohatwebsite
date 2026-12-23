@@ -1,11 +1,19 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import type { FinancialReport } from "@/content/types";
+import type { FinancialReport, ReportPeriod } from "@/content/types";
 import type { Locale, Localized } from "@/i18n/config";
 import { fyLabel, reportTitle } from "@/lib/reports";
 
 type Filter = "all" | "annual" | "interim";
+
+/** Even steps from white (Q1) to the brand red (annual), so the year's progress reads at a glance. */
+const periodStyle: Record<ReportPeriod, { background: string; dark: boolean }> = {
+  q1: { background: "#ffffff", dark: false },
+  h1: { background: "#edafb9", dark: false },
+  q3: { background: "#da6074", dark: false },
+  annual: { background: "var(--color-kohat)", dark: true },
+};
 
 const copy: Localized<{
   filters: Record<Filter, string>;
@@ -100,13 +108,24 @@ export function ReportArchive({ reports, locale = "en" }: { reports: FinancialRe
                     href={r.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-between gap-3 rounded-lg border border-black/10 bg-white px-4 py-3 hover:border-ink"
+                    style={{ background: periodStyle[r.period].background }}
+                    className={`flex items-center justify-between gap-3 rounded-lg border px-4 py-3 transition hover:border-ink hover:shadow-md ${
+                      periodStyle[r.period].dark ? "border-transparent text-white" : "border-black/10"
+                    }`}
                   >
                     <span>
                       <span className="block font-medium">{reportTitle(r)}</span>
-                      <span className="text-xs text-ash">{r.period === "annual" ? "Annual report" : "Interim financial statements"}</span>
+                      <span className={`text-xs ${periodStyle[r.period].dark ? "text-white/85" : "text-ink/70"}`}>
+                        {r.period === "annual" ? "Annual report" : "Interim financial statements"}
+                      </span>
                     </span>
-                    <span className="shrink-0 rounded border border-ink/30 px-2 py-0.5 text-[11px] font-bold text-ash">PDF</span>
+                    <span
+                      className={`shrink-0 rounded border px-2 py-0.5 text-[11px] font-bold ${
+                        periodStyle[r.period].dark ? "border-white/60 text-white" : "border-ink/30 text-ink/70"
+                      }`}
+                    >
+                      PDF
+                    </span>
                   </a>
                 </li>
               ))}

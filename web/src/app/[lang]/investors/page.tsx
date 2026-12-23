@@ -72,7 +72,7 @@ const copy: Localized<{
     highlightsSource: "Source: Annual Report 2026, key financial data (PDF)",
     info: "Investor information",
     sections: [
-      { href: "/investors/financial-reports", title: "Financial reports", text: "Annual and quarterly reports from 2008 to today." },
+      { href: "/investors/financial-reports", title: "Financial reports", text: "Annual and quarterly reports for the last five years." },
       { href: "/investors/announcements", title: "Announcements & meetings", text: "General meetings, elections, notices, proxy forms and corporate briefings." },
       { href: "/investors/governance", title: "Governance", text: "Board, committees, policies and the statement of compliance." },
     ],
@@ -100,7 +100,7 @@ const copy: Localized<{
     highlightsSource: "ماخذ: سالانہ رپورٹ 2026، اہم مالیاتی اعداد و شمار (PDF)",
     info: "سرمایہ کاروں کے لیے معلومات",
     sections: [
-      { href: "/investors/financial-reports", title: "مالیاتی رپورٹس", text: "2008 سے آج تک کی سالانہ اور سہ ماہی رپورٹس۔" },
+      { href: "/investors/financial-reports", title: "مالیاتی رپورٹس", text: "گزشتہ پانچ سالوں کی سالانہ اور سہ ماہی رپورٹس۔" },
       { href: "/investors/announcements", title: "اعلانات اور اجلاس", text: "عام اجلاس، انتخابات، نوٹسز، پراکسی فارم اور کارپوریٹ بریفنگز۔" },
       { href: "/investors/governance", title: "کارپوریٹ گورننس", text: "بورڈ، کمیٹیاں، پالیسیاں اور تعمیل کا بیان۔" },
     ],
