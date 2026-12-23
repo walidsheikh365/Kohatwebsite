@@ -7,6 +7,8 @@ import { fyLabel, reportTitle } from "@/lib/reports";
 
 type Filter = "all" | "annual" | "interim";
 
+const periodOrder: Record<ReportPeriod, number> = { q1: 0, h1: 1, q3: 2, annual: 3 };
+
 /** Even steps from white (Q1) to the brand red (annual), so the year's progress reads at a glance. */
 const periodStyle: Record<ReportPeriod, { background: string; dark: boolean }> = {
   q1: { background: "#ffffff", dark: false },
@@ -56,7 +58,8 @@ export function ReportArchive({ reports, locale = "en" }: { reports: FinancialRe
     );
     const map = new Map<string, FinancialReport[]>();
     for (const r of filtered) map.set(r.fy, [...(map.get(r.fy) ?? []), r]);
-    return Array.from(map.entries());
+    // Within a year, read in reporting order: Q1, half year, Q3, then the annual report.
+    return Array.from(map.entries(), ([fy, items]) => [fy, items.toSorted((a, b) => periodOrder[a.period] - periodOrder[b.period])] as const);
   }, [reports, filter, year]);
 
   return (
