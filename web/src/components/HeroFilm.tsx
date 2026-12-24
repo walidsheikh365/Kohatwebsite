@@ -42,8 +42,8 @@ export function HeroFilm({ locale }: { locale: Locale }) {
 
     let onScreen = false;
     const update = () => {
-      // The film waits for the page itself to finish loading, and rests while scrolled out of view.
-      if (!onScreen || document.readyState !== "complete") return film.pause();
+      // The film waits for the page itself to finish loading, and rests while out of view.
+      if (!onScreen || document.hidden || document.readyState !== "complete") return film.pause();
       film.play().catch((error: DOMException) => {
         // Autoplay can be refused, e.g. in a phone's low power mode.
         if (error.name === "NotAllowedError") setChoice(false);
@@ -55,9 +55,12 @@ export function HeroFilm({ locale }: { locale: Locale }) {
     });
     observer.observe(root.current);
     window.addEventListener("load", update);
+    // Browsers refuse to start the film in a background tab, so try again when the visitor opens it.
+    document.addEventListener("visibilitychange", update);
     return () => {
       observer.disconnect();
       window.removeEventListener("load", update);
+      document.removeEventListener("visibilitychange", update);
       film.pause();
     };
   }, [playing]);
