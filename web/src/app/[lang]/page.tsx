@@ -4,17 +4,17 @@ import Link from "next/link";
 import { formatDate } from "@/components/DocRow";
 import { Elephant } from "@/components/Elephant";
 import { EnglishOnly } from "@/components/EnglishOnly";
+import { HeroFilm } from "@/components/HeroFilm";
 import { PowerDonut } from "@/components/PowerDonut";
 import { RegionMap } from "@/components/RegionMap";
 import { Reveal } from "@/components/Reveal";
-import { heroMedia, timeline } from "@/content/company";
+import { timeline } from "@/content/company";
 import { announcementGroups } from "@/content/investors";
 import { communityHighlights } from "@/content/sustainability";
 import { arrow, localePath, type Localized } from "@/i18n/config";
 import { getLocale } from "@/i18n/server";
 
 const copy: Localized<{
-  heroAlt: string;
   heroEyebrow: string;
   heroTitle: [string, string];
   heroText: string;
@@ -52,11 +52,10 @@ const copy: Localized<{
   allAnnouncements: string;
 }> = {
   en: {
-    heroAlt: "Aerial view of the Kohat Cement plant with the hills of Kohat behind",
-    heroEyebrow: "Since 1984 · Kohat, Khyber Pakhtunkhwa",
+    heroEyebrow: "Building Pakistan since 1984",
     heroTitle: ["The", "Strength"],
     heroText:
-      "Where strength meets endurance. Grey and white cement made in Kohat, building Khyber Pakhtunkhwa, Islamabad and beyond.",
+      "Where strength meets endurance. Grey and white cement made in Kohat.",
     heroCta: "Explore our cement",
     emblemTitle: "Kohat Cement, The Strength",
     productsEyebrow: "Strength in every bag",
@@ -96,11 +95,10 @@ const copy: Localized<{
     allAnnouncements: "All announcements",
   },
   ur: {
-    heroAlt: "کوہاٹ سیمنٹ پلانٹ کا فضائی منظر، پیچھے کوہاٹ کے پہاڑ",
-    heroEyebrow: "1984 سے · کوہاٹ، خیبر پختونخوا",
+    heroEyebrow: "1984 سے پاکستان کی تعمیر",
     heroTitle: ["مضبوطی", "کی پہچان"],
     heroText:
-      "جہاں مضبوطی پائیداری سے ملتی ہے۔ کوہاٹ میں تیار ہونے والا گرے اور سفید سیمنٹ، جو خیبر پختونخوا، اسلام آباد اور اس سے آگے کی تعمیر کر رہا ہے۔",
+      "جہاں مضبوطی پائیداری سے ملتی ہے۔ کوہاٹ میں تیار ہونے والا گرے اور سفید سیمنٹ۔",
     heroCta: "ہمارا سیمنٹ دیکھیں",
     emblemTitle: "کوہاٹ سیمنٹ، دی اسٹرینتھ",
     productsEyebrow: "ہر بوری میں طاقت",
@@ -158,29 +156,8 @@ export default async function HomePage() {
     <>
       {/* HERO */}
       <section className="relative isolate overflow-hidden bg-ink text-white">
-        <Image
-          src={heroMedia.poster}
-          alt={t.heroAlt}
-          fill
-          priority
-          sizes="100vw"
-          className="kenburns -z-10 object-cover object-[60%_50%] opacity-60"
-        />
-        {heroMedia.video ? (
-          <video
-            className="absolute inset-0 -z-10 h-full w-full object-cover object-[60%_50%] opacity-60 motion-reduce:hidden"
-            src={heroMedia.video}
-            poster={heroMedia.poster}
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="metadata"
-            aria-hidden="true"
-          />
-        ) : null}
-        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-ink via-ink/70 to-transparent rtl:bg-gradient-to-l" />
-        <div className="mx-auto grid min-h-[78vh] max-w-7xl items-center gap-10 px-5 py-20 lg:grid-cols-[1.4fr_1fr]">
+        <HeroFilm locale={locale} />
+        <div className="mx-auto grid min-h-[86vh] max-w-7xl items-center gap-10 px-5 pb-32 pt-20 lg:grid-cols-[1.4fr_1fr]">
           <div>
             <p className="eyebrow text-sun">{t.heroEyebrow}</p>
             <h1 className={`display mt-5 font-black ${ur ? "text-5xl md:text-6xl lg:text-7xl" : "text-6xl sm:text-7xl md:text-8xl lg:text-9xl"}`}>

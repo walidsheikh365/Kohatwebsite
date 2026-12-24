@@ -103,17 +103,16 @@ html[lang="ur"] [lang="en"] {
 }
 .bag-drop { animation: bag-drop 0.35s cubic-bezier(0.3, 1.4, 0.5, 1) both; }
 
-@keyframes kenburns {
-  from { transform: scale(1.08); }
-  to { transform: scale(1); }
+@keyframes hero-caption {
+  from { opacity: 0; }
 }
-.kenburns { animation: kenburns 14s ease-out both; }
+.hero-caption { animation: hero-caption 0.8s ease-out; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .elephant-bounce,
   .bag-drop,
-  .kenburns { animation: none; }
+  .hero-caption { animation: none; }
   [data-reveal] { transition: none; }
   [data-reveal][data-visible="false"] { opacity: 1; transform: none; }
 }

@@ -107,15 +107,6 @@ export const missionUr = [
 export const strategyUr =
   "جدید ترین ٹیکنالوجی اپنا کر، اچھی گورننس اور پیشہ ورانہ ماحول میں مؤثر اور ترقی پسند ٹیم ورک کے ذریعے مقابلے میں آگے رہنا۔";
 
-/**
- * Homepage hero background. Drop a licensed drone clip into public/videos/ (H.264 MP4, ideally under 8 MB,
- * no audio) and set `video` to its path; the photo is the poster and the fallback.
- */
-export const heroMedia: { video: string | null; poster: string } = {
-  video: null,
-  poster: "/images/plant-aerial.webp",
-};
-
 export const timeline = [
   { year: "1980", title: "Incorporated", text: "Kohat Cement Company is incorporated.", ur: { year: "1980", title: "قیام", text: "کوہاٹ سیمنٹ کمپنی کا قیام عمل میں آیا۔" } },
   { year: "1984", title: "First fire", text: "The State Cement Corporation commissions a 1,000 tonnes-a-day line at Kohat.", ur: { year: "1984", title: "پہلی بھٹی روشن", text: "اسٹیٹ سیمنٹ کارپوریشن نے کوہاٹ میں یومیہ 1,000 ٹن کی پیداواری لائن کا آغاز کیا۔" } },

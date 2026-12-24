@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { PageHeader } from "@/components/PageHeader";
 import { EnglishOnly, EnglishOnlyNote } from "@/components/EnglishOnly";
 import { company } from "@/content/company";
+import { heroScenes } from "@/content/hero";
 import { getLocale, pageMetadata } from "@/i18n/server";
 
 export function generateMetadata(): Promise<Metadata> {
@@ -34,6 +35,22 @@ export default async function DisclaimerPage() {
           conditions and must be confirmed by a qualified engineer or contractor.
         </p>
         <p>Links to external websites are provided for convenience; we are not responsible for their content.</p>
+        <section id="footage-credits" className="scroll-mt-32 space-y-3">
+          <h2 className="text-xl font-bold text-ink">Footage credits</h2>
+          <p>
+            The clips below appear in the homepage film. They were cropped, shortened and colour-adjusted.
+          </p>
+          <ul className="list-disc space-y-1 ps-5">
+            {heroScenes.map(({ id, name, credit }) =>
+              credit ? (
+                <li key={id}>
+                  <a href={credit.sourceUrl} className="underline hover:text-kohat">{name.en}</a> by {credit.author},{" "}
+                  <a href={credit.licenceUrl} rel="license" className="underline hover:text-kohat">{credit.site} licence</a>
+                </li>
+              ) : null,
+            )}
+          </ul>
+        </section>
         </EnglishOnly>
       </div>
     </>

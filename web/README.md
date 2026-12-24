@@ -44,6 +44,18 @@ The easiest way to deploy your Next.js app is to use the [Vercel Platform](https
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
 
+## Homepage film
+
+The hero plays one 32-second loop in which every shot dissolves into the next, and the last into the first. `src/components/HeroFilm.tsx` plays it, `src/content/hero.ts` holds the captions and credits, and `scripts/hero-film/build.mjs` cuts it.
+
+To change a shot, download the clips linked in `src/content/hero.ts` into a folder outside the repo, name them `tarbela.mp4`, `m2.mp4`, `mountains.mp4`, `homes.mp4` and `interchange.mp4`, then run:
+
+```bash
+FFMPEG=/path/to/ffmpeg node scripts/hero-film/build.mjs /path/to/clips
+```
+
+The plant shot is currently a camera move rendered from a company photo. To use real drone footage, add it to the folder as `plant.mp4` and give the `plant` shot its `from`, `step`, `wide` and `tall` settings. Only use footage the company owns or has licensed.
+
 ## GitHub Pages preview
 
 `PAGES_BASE_PATH=/<repo-name> scripts/build-pages.sh` writes a static export to `out/`. It temporarily sets aside the server-only files (`src/proxy.ts`, the robots/sitemap routes and the catch-all 404 route), builds with `GITHUB_PAGES=1` (see `next.config.ts`), then copies the English pages from `out/en/` to the site root.
