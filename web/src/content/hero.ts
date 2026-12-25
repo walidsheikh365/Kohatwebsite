@@ -31,16 +31,16 @@ export const heroPosterAlt: Localized<string> = {
 export const heroScenes: HeroScene[] = [
   {
     id: "plant",
-    start: 31.2,
+    start: 25.8,
     name: { en: "Kohat Cement plant", ur: "کوہاٹ سیمنٹ پلانٹ" },
     place: { en: "Kohat", ur: "کوہاٹ" },
   },
   {
-    id: "tarbela",
+    id: "dam",
     start: 4.2,
-    name: { en: "Tarbela Dam", ur: "تربیلا ڈیم" },
-    place: { en: "Khyber Pakhtunkhwa", ur: "خیبر پختونخوا" },
-    credit: { author: "Asif khan", ...pexels, sourceUrl: "https://www.pexels.com/video/tarbela-dam-19100583/" },
+    name: { en: "Dam and reservoir", ur: "ڈیم اور آبی ذخیرہ" },
+    place: { en: "Stock footage", ur: "اسٹاک فوٹیج" },
+    credit: { author: "Kelly", ...pexels, sourceUrl: "https://www.pexels.com/video/aerial-footage-of-a-dam-9338496/" },
   },
   {
     id: "m2",
@@ -57,36 +57,25 @@ export const heroScenes: HeroScene[] = [
     },
   },
   {
-    id: "tunnel",
+    id: "viaducts",
     start: 15,
-    name: { en: "Mountain tunnel", ur: "پہاڑی سرنگ" },
-    place: { en: "Stock footage", ur: "اسٹاک فوٹیج" },
+    name: { en: "Rakhi Gaj viaducts", ur: "راکھی گاج کے پل" },
+    place: { en: "Fort Munro, Punjab", ur: "فورٹ منرو، پنجاب" },
     credit: {
-      author: "Sushant Lokhande",
+      author: "Younus Sahil",
       ...pexels,
-      sourceUrl: "https://www.pexels.com/video/aerial-view-of-mountain-highway-tunnel-41601799/",
+      sourceUrl: "https://www.pexels.com/video/drone-footage-of-raakhi-gaaj-bridge-in-pakistan-12223270/",
     },
   },
   {
-    id: "trucks",
+    id: "islamabad",
     start: 20.4,
-    name: { en: "Cargo trucks", ur: "مال بردار ٹرک" },
-    place: { en: "Balochistan", ur: "بلوچستان" },
-    credit: {
-      author: "Elements Interactive",
-      ...pexels,
-      sourceUrl: "https://www.pexels.com/video/trucks-moving-through-mountains-aerial-shot-27278646/",
-    },
-  },
-  {
-    id: "bluearea",
-    start: 25.8,
-    name: { en: "Blue Area", ur: "بلیو ایریا" },
+    name: { en: "Islamabad skyline", ur: "اسلام آباد کا منظر" },
     place: { en: "Islamabad", ur: "اسلام آباد" },
     credit: {
-      author: "Tamoor Ahmed",
+      author: "TR Studio",
       ...pexels,
-      sourceUrl: "https://www.pexels.com/video/ufone-tower-20678200/",
+      sourceUrl: "https://www.pexels.com/video/aerial-view-of-islamabad-s-major-highway-29494301/",
     },
   },
 ];

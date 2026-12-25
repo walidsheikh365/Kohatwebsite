@@ -27,10 +27,9 @@ mkdirSync(work, { recursive: true });
 const shots = [
   { id: "plant", seconds: 6.6, grade: "eq=saturation=0.95" },
   {
-    id: "tarbela", seconds: 7, from: 0.4, step: 1,
-    wide: "crop=1080:608:0:572", tall: "crop=1080:1920:0:0",
-    grade: "eq=saturation=0.82:contrast=1.02:gamma=0.94,colorbalance=rm=0.03:bm=-0.03:rh=0.02:bh=-0.02",
-    wideSharpen: "unsharp=5:5:0.6:5:5:0",
+    id: "dam", seconds: 7, from: 10, step: 1,
+    wide: "null", tall: "crop=1215:2160:900:0",
+    grade: "eq=saturation=1.12:contrast=1.15:gamma=0.92,colorbalance=rm=0.03:bm=-0.02:rh=0.02:bh=-0.02",
   },
   {
     id: "m2", seconds: 7, from: 24, step: 1,
@@ -38,19 +37,14 @@ const shots = [
     grade: "eq=saturation=0.9:contrast=1.04:gamma=0.98,colorbalance=rm=-0.05:gm=0.03:bm=-0.02",
   },
   {
-    id: "tunnel", seconds: 7, from: 0.2, step: 2,
-    wide: "null", tall: "crop=1215:2160:1700:0",
-    grade: "eq=saturation=1.05:contrast=1.04:gamma=1.12,colorbalance=rm=0.02:rh=-0.02:gh=0.01",
+    id: "viaducts", seconds: 7, from: 44, step: 1,
+    wide: "null", tall: "crop=1215:2160:1300:0",
+    grade: "eq=saturation=1.06:contrast=1.06:gamma=0.98",
   },
   {
-    id: "trucks", seconds: 7, from: 9, step: 2,
-    wide: "null", tall: "crop=608:1080:900:0",
-    grade: "eq=saturation=1:contrast=0.92:gamma=0.98,colorbalance=rm=0.04:bm=-0.03:rh=0.02:bh=-0.03",
-  },
-  {
-    id: "bluearea", seconds: 7, from: 2, step: 1,
-    wide: "null", tall: "crop=1215:2160:1550:0",
-    grade: "eq=saturation=1.08:contrast=1.08:gamma=0.98,colorbalance=rm=0.02:bm=-0.02",
+    id: "islamabad", seconds: 7, from: 2, step: 1,
+    wide: "null", tall: "crop=1215:2160:2300:0",
+    grade: "eq=saturation=1.12:contrast=1.12:gamma=0.95,colorbalance=rm=0.04:gm=0.01:bm=-0.04:rh=0.03:bh=-0.03",
   },
 ];
 const cuts = [
@@ -144,7 +138,6 @@ for (const cut of cuts) {
     const filters = [
       `select=not(mod(n\\,${shot.step}))`, `setpts=N/${FPS}/TB`, cut.name === "wide" ? shot.wide : shot.tall,
       `scale=${cut.width}:${cut.height}:flags=lanczos:out_color_matrix=bt709:out_range=tv`, "setsar=1", shot.grade,
-      ...(cut.name === "wide" && shot.wideSharpen ? [shot.wideSharpen] : []),
     ];
     run(["-ss", String(shot.from), "-i", source, "-vf", filters.join(","), "-r", String(FPS),
       "-frames:v", String(Math.round(shot.seconds * FPS)), ...lossless, ...bt709, out]);

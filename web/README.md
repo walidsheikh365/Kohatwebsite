@@ -46,15 +46,15 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 
 ## Homepage film
 
-The hero plays one 32-second loop in which every shot dissolves into the next, and the last into the first. `src/components/HeroFilm.tsx` plays it, `src/content/hero.ts` holds the scene descriptions and credits, and `scripts/hero-film/build.mjs` cuts it.
+The hero plays one 27-second loop in which every shot dissolves into the next, and the last into the first. `src/components/HeroFilm.tsx` plays it, `src/content/hero.ts` holds the scene descriptions and credits, and `scripts/hero-film/build.mjs` cuts it.
 
-To change a shot, download the clips linked in `src/content/hero.ts` into a folder outside the repo, name them `tarbela.mp4`, `m2.mp4`, `tunnel.mp4`, `trucks.mp4` and `bluearea.mp4`, then run:
+To change a shot, download the clips linked in `src/content/hero.ts` into a folder outside the repo, name them `dam.mp4`, `m2.mp4`, `viaducts.mp4` and `islamabad.mp4`, then run:
 
 ```bash
 FFMPEG=/path/to/ffmpeg node scripts/hero-film/build.mjs /path/to/clips
 ```
 
-The plant shot is currently a camera move rendered from a company photo. To use real drone footage, add it to the folder as `plant.mp4` and give the `plant` shot its `from`, `step`, `wide` and `tall` settings. The wide Tarbela shot is upscaled and sharpened from a portrait source; this cannot restore missing detail. Only use footage the company owns or has licensed.
+The plant shot is currently a camera move rendered from a company photo. To use real drone footage, add it to the folder as `plant.mp4` and give the `plant` shot its `from`, `step`, `wide` and `tall` settings. Only use footage the company owns or has licensed.
 
 ## GitHub Pages preview
 
