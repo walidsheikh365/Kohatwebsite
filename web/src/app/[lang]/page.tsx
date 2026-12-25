@@ -17,7 +17,6 @@ import { getLocale } from "@/i18n/server";
 const copy: Localized<{
   heroEyebrow: string;
   heroTitle: [string, string];
-  heroText: string;
   heroCta: string;
   emblemTitle: string;
   productsEyebrow: string;
@@ -54,8 +53,6 @@ const copy: Localized<{
   en: {
     heroEyebrow: "Building Pakistan since 1984",
     heroTitle: ["The", "Strength"],
-    heroText:
-      "Where strength meets endurance. Grey and white cement made in Kohat.",
     heroCta: "Explore our cement",
     emblemTitle: "Kohat Cement, The Strength",
     productsEyebrow: "Strength in every bag",
@@ -97,8 +94,6 @@ const copy: Localized<{
   ur: {
     heroEyebrow: "1984 سے پاکستان کی تعمیر",
     heroTitle: ["مضبوطی", "کی پہچان"],
-    heroText:
-      "جہاں مضبوطی پائیداری سے ملتی ہے۔ کوہاٹ میں تیار ہونے والا گرے اور سفید سیمنٹ۔",
     heroCta: "ہمارا سیمنٹ دیکھیں",
     emblemTitle: "کوہاٹ سیمنٹ، دی اسٹرینتھ",
     productsEyebrow: "ہر بوری میں طاقت",
@@ -166,7 +161,6 @@ export default async function HomePage() {
               {t.heroTitle[1]}
               <span className="text-kohat">{ur ? "۔" : "."}</span>
             </h1>
-            <p className="mt-6 max-w-xl text-lg text-white/85 md:text-xl">{t.heroText}</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link href={href("/products")} className="rounded-full bg-kohat px-6 py-3.5 font-bold transition hover:bg-white hover:text-kohat">
                 {t.heroCta}
@@ -175,8 +169,6 @@ export default async function HomePage() {
           </div>
           <div className="hidden w-full max-w-sm justify-self-end lg:block">
             <Elephant
-              tagline
-              taglineColor="#fff"
               className="h-auto w-full text-kohat drop-shadow-[0_20px_30px_rgba(0,0,0,0.5)]"
               title={t.emblemTitle}
             />

@@ -103,16 +103,10 @@ html[lang="ur"] [lang="en"] {
 }
 .bag-drop { animation: bag-drop 0.35s cubic-bezier(0.3, 1.4, 0.5, 1) both; }
 
-@keyframes hero-caption {
-  from { opacity: 0; }
-}
-.hero-caption { animation: hero-caption 0.8s ease-out; }
-
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .elephant-bounce,
-  .bag-drop,
-  .hero-caption { animation: none; }
+  .bag-drop { animation: none; }
   [data-reveal] { transition: none; }
   [data-reveal][data-visible="false"] { opacity: 1; transform: none; }
 }
@@ -126,3 +120,7 @@ html[lang="ur"] [lang="en"] {
 .data-table th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .data-table tbody tr:nth-child(even) { background: #faf9f7; }
 .data-table tbody th { font-weight: 600; }
+.data-table thead th.year-latest { background: var(--color-kohat); }
+.data-table thead th.year-previous { background: #f3bac3; color: var(--color-ink); }
+.data-table tbody td.year-latest { background: #f9e3e7; color: var(--color-kohat-dark); }
+.data-table tbody td.year-previous { background: #fdf1f3; }

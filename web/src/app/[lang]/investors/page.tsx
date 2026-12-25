@@ -6,7 +6,7 @@ import { HighlightsTable } from "@/components/HighlightsTable";
 import { PageHeader } from "@/components/PageHeader";
 import { Shareholding } from "@/components/Shareholding";
 import { company } from "@/content/company";
-import { financialCalendar, latestQuarter, shareInfo } from "@/content/investors";
+import { shareInfo } from "@/content/investors";
 import { financialReports } from "@/content/reports";
 import { arrow, localePath, type Localized } from "@/i18n/config";
 import { getLocale, pageMetadata } from "@/i18n/server";
@@ -39,11 +39,6 @@ const copy: Localized<{
   latestDocs: string;
   annual: string;
   quarterly: string;
-  q1Note: string;
-  rating: string;
-  ratingText: string;
-  upcoming: string;
-  tentative: string;
   highlights: string;
   highlightsSource: string;
   info: string;
@@ -63,11 +58,6 @@ const copy: Localized<{
     latestDocs: "Latest documents and results",
     annual: "Latest annual report",
     quarterly: "Latest quarterly report",
-    q1Note: `Change versus Q1 FY2026. Source: ${latestQuarter.source}.`,
-    rating: "Credit rating",
-    ratingText: `${shareInfo.rating.agency}: ${shareInfo.rating.longTerm} / ${shareInfo.rating.shortTerm}, ${shareInfo.rating.outlook.toLowerCase()} outlook`,
-    upcoming: "Upcoming",
-    tentative: "(tentative)",
     highlights: "Financial highlights",
     highlightsSource: "Source: Annual Report 2026, key financial data (PDF)",
     info: "Investor information",
@@ -91,11 +81,6 @@ const copy: Localized<{
     latestDocs: "تازہ ترین دستاویزات اور نتائج",
     annual: "تازہ ترین سالانہ رپورٹ",
     quarterly: "تازہ ترین سہ ماہی رپورٹ",
-    q1Note: `مالی سال 2026 کی پہلی سہ ماہی کے مقابلے میں تبدیلی۔ ماخذ: ${latestQuarter.source}۔`,
-    rating: "کریڈٹ ریٹنگ",
-    ratingText: `\u2066${shareInfo.rating.agency}: ${shareInfo.rating.longTerm} / ${shareInfo.rating.shortTerm}\u2069، مستحکم آؤٹ لک`,
-    upcoming: "آئندہ",
-    tentative: "(متوقع)",
     highlights: "مالیاتی جھلکیاں",
     highlightsSource: "ماخذ: سالانہ رپورٹ 2026، اہم مالیاتی اعداد و شمار (PDF)",
     info: "سرمایہ کاروں کے لیے معلومات",
@@ -112,7 +97,6 @@ export default async function InvestorsPage() {
   const t = copy[locale];
   const annual = latestOf(financialReports, "annual");
   const interim = latestOf(financialReports, "interim");
-  const upcoming = financialCalendar.filter((e) => e.status === "upcoming");
 
   return (
     <>
@@ -145,7 +129,7 @@ export default async function InvestorsPage() {
           </div>
         </section>
 
-        <section aria-labelledby="latest-heading" className="grid gap-6 lg:grid-cols-3">
+        <section aria-labelledby="latest-heading">
           <h2 id="latest-heading" className="sr-only">{t.latestDocs}</h2>
           <div className="rounded-xl border border-black/10 bg-white p-6">
             <p className="eyebrow text-ash">{t.annual}</p>
@@ -160,39 +144,6 @@ export default async function InvestorsPage() {
                 {reportTitle(interim)} (PDF)
               </a>
             ) : null}
-          </div>
-          <div className="rounded-xl border border-black/10 bg-white p-6">
-            <EnglishOnly locale={locale}>
-              <p className="eyebrow text-ash">{latestQuarter.title}</p>
-              <dl className="mt-3 space-y-3">
-                {latestQuarter.items.map((i) => (
-                  <div key={i.label} className="flex items-baseline justify-between gap-4 border-b border-black/5 pb-2">
-                    <dt className="text-sm">{i.label}</dt>
-                    <dd className="text-right">
-                      <span className="font-bold tabular-nums">{i.value}</span>{" "}
-                      <span className="text-sm text-green-700">{i.change}</span>
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-            </EnglishOnly>
-            <p className="mt-3 text-xs text-ash">{t.q1Note}</p>
-          </div>
-          <div className="rounded-xl border border-black/10 bg-white p-6">
-            <p className="eyebrow text-ash">{t.rating}</p>
-            <p className="mt-2 text-lg font-bold">{t.ratingText}</p>
-            <p className="eyebrow mt-6 text-ash">{t.upcoming}</p>
-            <EnglishOnly locale={locale}>
-              <ul className="mt-2 space-y-2 text-sm">
-                {upcoming.slice(0, 2).map((e) => (
-                  <li key={e.event}>
-                    <span className="font-semibold">{e.event}</span>
-                    <br />
-                    <span className="text-ash">{e.date} (tentative)</span>
-                  </li>
-                ))}
-              </ul>
-            </EnglishOnly>
           </div>
         </section>
 

@@ -2,7 +2,7 @@
 
 import { getImageProps } from "next/image";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { heroPosterAlt, heroSceneAt, heroScenes } from "@/content/hero";
+import { heroCreditAt, heroPosterAlt, type HeroScene } from "@/content/hero";
 import type { Locale, Localized } from "@/i18n/config";
 
 const labels: Localized<{ play: string; pause: string; video: string }> = {
@@ -30,7 +30,7 @@ export function HeroFilm({ locale }: { locale: Locale }) {
   const t = labels[locale];
   const root = useRef<HTMLDivElement>(null);
   const video = useRef<HTMLVideoElement>(null);
-  const [scene, setScene] = useState(heroScenes[0]);
+  const [credit, setCredit] = useState<HeroScene["credit"]>();
   const [started, setStarted] = useState(false);
   const [choice, setChoice] = useState<boolean | null>(null);
   const still = useSyncExternalStore(subscribeReducedMotion, prefersStill, () => false);
@@ -94,7 +94,7 @@ export function HeroFilm({ locale }: { locale: Locale }) {
           tabIndex={-1}
           aria-hidden="true"
           onPlaying={() => setStarted(true)}
-          onTimeUpdate={(event) => setScene(heroSceneAt(event.currentTarget.currentTime))}
+          onTimeUpdate={(event) => setCredit(heroCreditAt(event.currentTarget.currentTime))}
         >
           <source media={phone} src={`${videos}/hero-tall.av1.mp4`} type='video/mp4; codecs="av01.0.05M.08"' />
           <source media={phone} src={`${videos}/hero-tall.mp4`} type="video/mp4" />
@@ -107,20 +107,16 @@ export function HeroFilm({ locale }: { locale: Locale }) {
 
       <div className="absolute inset-x-0 bottom-0 z-10">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-5 pb-5">
-          <p key={scene.id} className="hero-caption text-sm text-white/80">
-            <strong className="font-bold text-white">{scene.name[locale]}</strong>
-            <span> · {scene.place[locale]}</span>
-            {scene.credit?.onScreen ? (
-              <a href={scene.credit.sourceUrl} className="block whitespace-nowrap text-xs text-white/75 underline hover:text-white sm:ms-3 sm:inline">
-                {t.video}: <bdi>{scene.credit.author} / {scene.credit.site}</bdi>
-              </a>
-            ) : null}
-          </p>
+          {credit ? (
+            <a href={credit.sourceUrl} className="text-xs text-white/75 underline hover:text-white">
+              {t.video}: <bdi>{credit.author} / {credit.site}</bdi>
+            </a>
+          ) : null}
           <button
             type="button"
             onClick={() => setChoice(!playing)}
             aria-label={playing ? t.pause : t.play}
-            className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-white/40 text-white transition hover:bg-white hover:text-ink"
+            className="ms-auto grid h-10 w-10 shrink-0 place-items-center rounded-full border border-white/40 text-white transition hover:bg-white hover:text-ink"
           >
             <svg viewBox="0 0 16 16" className="h-4 w-4" fill="currentColor" aria-hidden="true">
               <path d={playing ? "M4 3h3v10H4zM9 3h3v10H9z" : "M5 3l8 5-8 5z"} />

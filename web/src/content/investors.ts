@@ -30,16 +30,6 @@ export const ratios: { label: string; unit: string; values: number[]; decimals: 
 export const ratiosFootnote =
   "Per-share figures for all years are stated on shares of Rs. 2 each, following the 5-for-1 share split approved on 7 August 2025. No cash or stock dividend was declared for FY2021 to FY2026. Source: Annual Report 2026.";
 
-export const latestQuarter = {
-  title: "Q1 FY2027 (three months to 30 September 2026)",
-  items: [
-    { label: "Net sales", value: "PKR 11,837m", change: "+15.1%" },
-    { label: "Gross profit", value: "PKR 4,945m", change: "+39.8%" },
-    { label: "Operating profit", value: "PKR 4,308m", change: "+40.9%" },
-  ],
-  source: "Corporate Briefing FY2026 & Q1 FY27",
-};
-
 export const shareInfo = {
   totalShares: 919306485,
   freeFloat: 193204327,

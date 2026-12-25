@@ -3,6 +3,10 @@ import { financialHighlights, financialYears, ratios, ratiosFootnote } from "@/c
 const fmt = (n: number, decimals = 0) =>
   n.toLocaleString("en-US", { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
 
+const [latestYear, previousYear] = [...financialYears].sort().reverse();
+const yearClass = (year: string) =>
+  year === latestYear ? "year-latest" : year === previousYear ? "year-previous" : "";
+
 export function HighlightsTable() {
   return (
     <div>
@@ -13,7 +17,7 @@ export function HighlightsTable() {
             <tr>
               <th scope="col">PKR million unless stated</th>
               {financialYears.map((y) => (
-                <th key={y} scope="col" className="num">{y}</th>
+                <th key={y} scope="col" className={`num ${yearClass(y)}`}>{y}</th>
               ))}
             </tr>
           </thead>
@@ -22,7 +26,7 @@ export function HighlightsTable() {
               <tr key={row.label}>
                 <th scope="row">{row.label}</th>
                 {row.values.map((v, i) => (
-                  <td key={i} className="num">{fmt(v)}</td>
+                  <td key={i} className={`num ${yearClass(financialYears[i])}`}>{fmt(v)}</td>
                 ))}
               </tr>
             ))}
@@ -32,7 +36,7 @@ export function HighlightsTable() {
                   {row.label} <span className="font-normal text-ash">({row.unit})</span>
                 </th>
                 {row.values.map((v, i) => (
-                  <td key={i} className="num">{fmt(v, row.decimals)}</td>
+                  <td key={i} className={`num ${yearClass(financialYears[i])}`}>{fmt(v, row.decimals)}</td>
                 ))}
               </tr>
             ))}
