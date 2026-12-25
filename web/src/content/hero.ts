@@ -79,14 +79,14 @@ export const heroScenes: HeroScene[] = [
     },
   },
   {
-    id: "interchange",
+    id: "bluearea",
     start: 25.8,
-    name: { en: "Zero Point Interchange", ur: "زیرو پوائنٹ انٹرچینج" },
+    name: { en: "Blue Area", ur: "بلیو ایریا" },
     place: { en: "Islamabad", ur: "اسلام آباد" },
     credit: {
-      author: "Elements Interactive",
+      author: "Tamoor Ahmed",
       ...pexels,
-      sourceUrl: "https://www.pexels.com/video/aerial-shot-of-islamabad-from-zero-point-20197929/",
+      sourceUrl: "https://www.pexels.com/video/ufone-tower-20678200/",
     },
   },
 ];

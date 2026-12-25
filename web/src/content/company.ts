@@ -107,7 +107,14 @@ export const missionUr = [
 export const strategyUr =
   "جدید ترین ٹیکنالوجی اپنا کر، اچھی گورننس اور پیشہ ورانہ ماحول میں مؤثر اور ترقی پسند ٹیم ورک کے ذریعے مقابلے میں آگے رہنا۔";
 
-export const timeline = [
+export const timeline: {
+  year: string;
+  /** "now" is highlighted as the present; "next" is a planned project. */
+  stage?: "now" | "next";
+  title: string;
+  text: string;
+  ur: { year: string; title: string; text: string };
+}[] = [
   { year: "1980", title: "Incorporated", text: "Kohat Cement Company is incorporated.", ur: { year: "1980", title: "قیام", text: "کوہاٹ سیمنٹ کمپنی کا قیام عمل میں آیا۔" } },
   { year: "1984", title: "First fire", text: "The State Cement Corporation commissions a 1,000 tonnes-a-day line at Kohat.", ur: { year: "1984", title: "پہلی بھٹی روشن", text: "اسٹیٹ سیمنٹ کارپوریشن نے کوہاٹ میں یومیہ 1,000 ٹن کی پیداواری لائن کا آغاز کیا۔" } },
   { year: "1992", title: "Privatised", text: "The Government of Pakistan privatises the company through open bidding.", ur: { year: "1992", title: "نجکاری", text: "حکومتِ پاکستان نے کھلی بولی کے ذریعے کمپنی کی نجکاری کی۔" } },
@@ -117,7 +124,9 @@ export const timeline = [
   { year: "2008", title: "Going big", text: "Line III adds 6,700 tonnes a day, raised to 7,064 in 2024.", ur: { year: "2008", title: "بڑا قدم", text: "لائن III نے یومیہ 6,700 ٹن کا اضافہ کیا، جسے 2024 میں بڑھا کر 7,064 ٹن کیا گیا۔" } },
   { year: "2020", title: "Line IV", text: "A fourth line adds 7,428 tonnes a day.", ur: { year: "2020", title: "لائن IV", text: "چوتھی لائن نے یومیہ 7,428 ٹن کا اضافہ کیا۔" } },
   { year: "2023", title: "Solar power", text: "A 10 MW solar plant is commissioned in August, expanded to 17.66 MW by 2026 on the way to 20 MW.", ur: { year: "2023", title: "شمسی توانائی", text: "اگست میں 10 میگاواٹ کا سولر پلانٹ چالو ہوا، جسے 2026 تک بڑھا کر 17.66 میگاواٹ کیا گیا اور ہدف 20 میگاواٹ ہے۔" } },
-  { year: "Today", title: "5 million tonnes", text: "Total clinker capacity of 5.02 million tonnes a year, powered partly by our own solar and waste heat.", ur: { year: "آج", title: "50 لاکھ ٹن", text: "سالانہ 5.02 ملین ٹن کلنکر کی کل صلاحیت، جس کی بجلی کا ایک حصہ ہمارے اپنے شمسی اور ویسٹ ہیٹ پلانٹس سے آتا ہے۔" } },
+  { year: "Today", stage: "now", title: "5 million tonnes", text: "Total clinker capacity of 5.02 million tonnes a year, powered partly by our own solar and waste heat.", ur: { year: "آج", title: "50 لاکھ ٹن", text: "سالانہ 5.02 ملین ٹن کلنکر کی کل صلاحیت، جس کی بجلی کا ایک حصہ ہمارے اپنے شمسی اور ویسٹ ہیٹ پلانٹس سے آتا ہے۔" } },
+  // No date: the company has not announced one (see docs/site-plan.md).
+  { year: "Next", stage: "next", title: "Khushab, Punjab", text: "A new greenfield cement line, our first outside Kohat. Site infrastructure is under way.", ur: { year: "آگے", title: "خوشاب، پنجاب", text: "سیمنٹ کی نئی گرین فیلڈ پیداواری لائن، کوہاٹ سے باہر ہمارا پہلا پلانٹ۔ سائٹ پر بنیادی ڈھانچے کا کام جاری ہے۔" } },
 ];
 
 export const board = [

@@ -167,7 +167,7 @@ export default async function HomePage() {
               </Link>
             </div>
           </div>
-          <div className="hidden w-full max-w-sm justify-self-end lg:block">
+          <div className="hidden w-full max-w-[13rem] justify-self-end lg:block">
             <Elephant
               className="h-auto w-full text-kohat drop-shadow-[0_20px_30px_rgba(0,0,0,0.5)]"
               title={t.emblemTitle}
@@ -232,15 +232,29 @@ export default async function HomePage() {
         </div>
         <Reveal className="mt-12">
           <ol className="flex snap-x gap-5 overflow-x-auto px-5 pb-6 scroll-px-5 lg:px-[max(1.25rem,calc((100%-80rem)/2+1.25rem))] lg:scroll-px-[max(1.25rem,calc((100%-80rem)/2+1.25rem))]">
-            {timeline.slice(1).map((entry, i) => {
+            {timeline.slice(1).map((entry) => {
               const e = ur ? entry.ur : entry;
               return (
                 <li key={entry.year} className="w-72 shrink-0 snap-start">
                   <div className="flex items-center gap-3">
-                    <span className={`h-4 w-4 rounded-full ${i === timeline.length - 2 ? "bg-kohat ring-4 ring-kohat/25" : "bg-ink"}`} />
-                    <span className="h-0.5 flex-1 bg-ink/15" />
+                    <span
+                      className={`h-4 w-4 rounded-full ${
+                        entry.stage === "now"
+                          ? "bg-kohat ring-4 ring-kohat/25"
+                          : entry.stage === "next"
+                            ? "border-2 border-dashed border-kohat"
+                            : "bg-ink"
+                      }`}
+                    />
+                    <span
+                      className={`h-0.5 flex-1 ${
+                        entry.stage === "now"
+                          ? "bg-[repeating-linear-gradient(to_right,var(--color-ash)_0_6px,transparent_6px_12px)] opacity-50"
+                          : "bg-ink/15"
+                      }`}
+                    />
                   </div>
-                  <p className="display mt-4 text-5xl font-black text-kohat">{e.year}</p>
+                  <p className={`display mt-4 text-5xl font-black ${entry.stage === "next" ? "text-ash" : "text-kohat"}`}>{e.year}</p>
                   <p className="mt-2 font-bold">{e.title}</p>
                   <p className="mt-1 text-sm text-ash">{e.text}</p>
                 </li>

@@ -103,8 +103,11 @@ export default async function AboutPage() {
         <Image src="/images/quarry.webp" alt={t.quarryAlt} fill sizes="100vw" className="object-cover" />
         <div className="absolute inset-0 bg-gradient-to-t from-ink/70 to-transparent" />
         <p className="absolute inset-x-0 bottom-6 mx-auto max-w-7xl px-5 text-lg font-semibold text-white md:text-2xl">
-          <span lang="ur" dir="rtl" className="font-urdu me-3 text-2xl md:text-3xl">مضبوط پہاڑوں کا مضبوط سیمنٹ</span>
-          {ur ? null : "Strong cement from strong mountains."}
+          {ur ? (
+            <span lang="ur" dir="rtl" className="font-urdu text-2xl md:text-3xl">مضبوط پہاڑوں کا مضبوط سیمنٹ</span>
+          ) : (
+            "Strong cement from strong mountains."
+          )}
         </p>
       </section>
 
@@ -115,8 +118,12 @@ export default async function AboutPage() {
             const e = ur ? entry.ur : entry;
             return (
               <Reveal as="li" key={entry.year} delayMs={i * 40} className="relative pb-10 last:pb-0">
-                <span className={`absolute -start-[2.55rem] top-2 h-5 w-5 rounded-full ring-4 ring-concrete-light ${i === timeline.length - 1 ? "bg-kohat" : "bg-ink"}`} />
-                <p className="display text-4xl font-black text-kohat">{e.year}</p>
+                <span
+                  className={`absolute -start-[2.55rem] top-2 h-5 w-5 rounded-full ring-4 ring-concrete-light ${
+                    entry.stage === "now" ? "bg-kohat" : entry.stage === "next" ? "border-2 border-dashed border-kohat bg-concrete-light" : "bg-ink"
+                  }`}
+                />
+                <p className={`display text-4xl font-black ${entry.stage === "next" ? "text-ash" : "text-kohat"}`}>{e.year}</p>
                 <h3 className="mt-1 text-xl font-bold">{e.title}</h3>
                 <p className="mt-1 text-ash">{e.text}</p>
               </Reveal>

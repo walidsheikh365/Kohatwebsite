@@ -48,7 +48,7 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 
 The hero plays one 32-second loop in which every shot dissolves into the next, and the last into the first. `src/components/HeroFilm.tsx` plays it, `src/content/hero.ts` holds the scene descriptions and credits, and `scripts/hero-film/build.mjs` cuts it.
 
-To change a shot, download the clips linked in `src/content/hero.ts` into a folder outside the repo, name them `tarbela.mp4`, `m2.mp4`, `tunnel.mp4`, `trucks.mp4` and `interchange.mp4`, then run:
+To change a shot, download the clips linked in `src/content/hero.ts` into a folder outside the repo, name them `tarbela.mp4`, `m2.mp4`, `tunnel.mp4`, `trucks.mp4` and `bluearea.mp4`, then run:
 
 ```bash
 FFMPEG=/path/to/ffmpeg node scripts/hero-film/build.mjs /path/to/clips

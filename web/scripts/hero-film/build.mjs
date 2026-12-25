@@ -48,9 +48,9 @@ const shots = [
     grade: "eq=saturation=1:contrast=0.92:gamma=0.98,colorbalance=rm=0.04:bm=-0.03:rh=0.02:bh=-0.03",
   },
   {
-    id: "interchange", seconds: 7, from: 1, step: 1,
-    wide: "null", tall: "crop=608:1080:560:0",
-    grade: "eq=saturation=1.08:contrast=1.06:gamma=1.16,colorbalance=rm=0.02:bm=-0.02",
+    id: "bluearea", seconds: 7, from: 2, step: 1,
+    wide: "null", tall: "crop=1215:2160:1550:0",
+    grade: "eq=saturation=1.08:contrast=1.08:gamma=0.98,colorbalance=rm=0.02:bm=-0.02",
   },
 ];
 const cuts = [
