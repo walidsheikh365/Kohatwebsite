@@ -58,4 +58,6 @@ The plant shot is currently a camera move rendered from a company photo. To use 
 
 ## GitHub Pages preview
 
+**[View the GitHub Pages preview](https://walidsheikh365.github.io/Kohatwebsite/)**
+
 `PAGES_BASE_PATH=/<repo-name> scripts/build-pages.sh` writes a static export to `out/`. It temporarily sets aside the server-only files (`src/proxy.ts`, the robots/sitemap routes and the catch-all 404 route), builds with `GITHUB_PAGES=1` (see `next.config.ts`), then copies the English pages from `out/en/` to the site root.
